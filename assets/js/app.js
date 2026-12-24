@@ -63,6 +63,8 @@ function updateCounts() {
   $('#stat-watched').textContent = String(state.watched.size).padStart(2,'0');
   $('#stat-watchlist').textContent = String(state.watchlist.size).padStart(2,'0');
   $('#watchlist-count').textContent = state.watchlist.size;
+  // Keep the featured-title action label in sync with its current watchlist state.
+  $('#feature-save').lastChild.textContent = state.watchlist.has(1) ? ' Remove from watchlist' : ' Add to watchlist';
   const total = new Set([...state.watchlist,...state.watched,...state.favorites]).size;
   const progress = total ? Math.round(state.watched.size/total*100) : 0;
   $('#insight-progress').textContent = progress + '%';
