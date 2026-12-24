@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101116">
+  <meta name="description" content="MovieScope — discover, organize and track the stories you love.">
+  <title>MovieScope — Your cinema universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar: primary navigation for the app's main sections. -->
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="MovieScope home">
+        <span class="brand-mark"><i data-lucide="clapperboard"></i></span>
+        <span>movie<span class="brand-accent">scope</span><small>YOUR CINEMA UNIVERSE</small></span>
+      </a>
+
+      <div class="nav-group">
+        <p class="nav-label">WORKSPACE</p>
+        <a class="nav-link active" href="#overview" data-section="overview"><i data-lucide="layout-dashboard"></i> Overview</a>
+        <a class="nav-link" href="#discover" data-section="discover"><i data-lucide="compass"></i> Discover</a>
+        <a class="nav-link" href="#watchlist" data-section="watchlist"><i data-lucide="bookmark"></i> My watchlist <span class="nav-count" id="watchlist-count">0</span></a>
+        <a class="nav-link" href="#watched" data-section="watched"><i data-lucide="circle-check"></i> Watched</a>
+      </div>
+
+      <div class="nav-group collection-nav">
+        <p class="nav-label">YOUR COLLECTION</p>
+        <a class="nav-link" href="#favorites" data-section="favorites"><i data-lucide="heart"></i> Favorites</a>
+        <a class="nav-link" href="#stats" data-section="stats"><i data-lucide="chart-no-axes-column-increasing"></i> Your insights</a>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-icon"><i data-lucide="sparkles"></i></span>
+          <strong>Your next favorite is out there.</strong>
+          <p>Explore something new tonight.</p>
+          <a href="#discover" data-section="discover">Find a film <i data-lucide="arrow-up-right"></i></a>
+        </div>
+        <div class="profile-row">
+          <div class="avatar">H</div>
+          <div><strong>Film enthusiast</strong><small>Personal space</small></div>
+          <button class="icon-button" aria-label="Profile options"><i data-lucide="ellipsis"></i></button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content: sections are switched with the sidebar and search controls. -->
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menu-toggle" aria-label="Toggle navigation"><i data-lucide="menu"></i></button>
+        <div class="breadcrumb"><span>Workspace</span><i data-lucide="chevron-right"></i><strong id="current-page">Overview</strong></div>
+        <div class="topbar-actions">
+          <label class="search-box"><i data-lucide="search"></i><input id="global-search" type="search" placeholder="Search movies, series..." autocomplete="off"><kbd>⌘ K</kbd></label>
+          <button class="icon-button notification-button" aria-label="Notifications"><i data-lucide="bell"></i><span></span></button>
+        </div>
+      </header>
+
+      <section class="page-section active-section" id="overview">
+        <div class="welcome-row">
+          <div><p class="eyebrow"><span class="live-dot"></span> YOUR PERSONAL CINEMA</p><h1>Stories worth<br><span>staying in for.</span></h1><p class="welcome-copy">Keep track of what you love. Find what you'll love next.</p></div>
+          <div class="date-chip"><i data-lucide="calendar-days"></i><span id="today-date">Your movie journal</span></div>
+        </div>
+
+        <!-- Quick collection metrics; values are updated by app.js. -->
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>In your collection</span><i data-lucide="clapperboard"></i></div><strong id="stat-total">08</strong><small><span class="stat-bullet purple"></span> Movies & series saved</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Watched</span><i data-lucide="eye"></i></div><strong id="stat-watched">05</strong><small><span class="stat-bullet green"></span> Stories experienced</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Watchlist</span><i data-lucide="bookmark"></i></div><strong id="stat-watchlist">03</strong><small><span class="stat-bullet orange"></span> Waiting for you</small></article>
+          <article class="stat-card rating-stat"><div class="stat-top"><span>Your average rating</span><i data-lucide="star"></i></div><strong> <span id="stat-rating">8.6</span><em>/ 10</em></strong><small><span class="stat-bullet yellow"></span> From your rated titles</small></article>
+        </div>
+
+        <div class="section-heading feature-heading"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>Featured this week</h2></div><button class="text-button" data-go="discover">Explore all <i data-lucide="arrow-up-right"></i></button></div>
+        <article class="feature-card">
+          <div class="feature-art" role="img" aria-label="Cinematic landscape at sunset"><div class="feature-art-overlay"></div><span class="feature-tag"><i data-lucide="flame"></i> EDITOR'S PICK</span><div class="feature-copy"><p class="eyebrow">A JOURNEY BEYOND THE ORDINARY</p><h2>Interstellar</h2><p class="feature-meta">2014 <span>•</span> Sci-Fi / Adventure <span>•</span> 2h 49m</p><p class="feature-description">A team of explorers travel beyond this galaxy to discover whether mankind has a future among the stars.</p><div class="feature-actions"><button class="primary-button" data-go="discover"><i data-lucide="compass"></i> Explore title</button><button class="ghost-button" id="feature-save"><i data-lucide="bookmark-plus"></i> Add to watchlist</button></div></div><div class="feature-rating"><i data-lucide="star"></i> 8.7 <small>IMDb</small></div></div>
+        </article>
+
+        <div class="section-heading picks-heading"><div><p class="eyebrow">HANDPICKED FOR YOUR NEXT NIGHT IN</p><h2>Popular right now</h2></div><div class="heading-controls"><button class="filter-chip active" data-filter="all">All</button><button class="filter-chip" data-filter="movie">Movies</button><button class="filter-chip" data-filter="series">Series</button></div></div>
+        <div class="movie-grid" id="popular-grid" aria-live="polite"></div>
+
+        <footer class="footer"><span>© 2026 MovieScope</span><span>Made for the love of stories <i data-lucide="heart"></i></span></footer>
+      </section>
+
+      <!-- Secondary sections share the same movie data and are populated by JavaScript. -->
+      <section class="page-section" id="discover"><div class="section-heading page-title"><div><p class="eyebrow">FIND YOUR NEXT OBSESSION</p><h1>Discover</h1><p class="welcome-copy">Browse the collection and save something for later.</p></div></div><div class="discover-toolbar"><label class="search-box"><i data-lucide="search"></i><input id="discover-search" type="search" placeholder="Search titles or genres..."></label><select id="genre-filter" aria-label="Filter by genre"><option value="all">All genres</option><option>Drama</option><option>Science Fiction</option><option>Thriller</option><option>Adventure</option><option>Comedy</option></select></div><div class="movie-grid" id="discover-grid"></div></section>
+      <section class="page-section" id="watchlist"><div class="section-heading page-title"><div><p class="eyebrow">FOR ANOTHER NIGHT</p><h1>My watchlist</h1><p class="welcome-copy">All the stories you don't want to forget.</p></div></div><div class="movie-grid" id="watchlist-grid"></div></section>
+      <section class="page-section" id="favorites"><div class="section-heading page-title"><div><p class="eyebrow">THE ONES THAT STAY WITH YOU</p><h1>Favorites</h1><p class="welcome-copy">Your personal hall of fame.</p></div></div><div class="movie-grid" id="favorites-grid"></div></section>
+      <section class="page-section" id="watched"><div class="section-heading page-title"><div><p class="eyebrow">ALREADY EXPERIENCED</p><h1>Watched</h1><p class="welcome-copy">A little archive of stories you've seen.</p></div></div><div class="movie-grid" id="watched-grid"></div></section>
+      <section class="page-section" id="stats"><div class="section-heading page-title"><div><p class="eyebrow">YOUR YEAR IN STORIES</p><h1>Your insights</h1><p class="welcome-copy">A snapshot of your personal movie universe.</p></div></div><div class="insight-grid"><article class="insight-card"><span>Collection progress</span><strong id="insight-progress">63%</strong><div class="progress-track"><span id="progress-fill"></span></div><small>Titles marked as watched</small></article><article class="insight-card"><span>Favorite genre</span><strong>Science fiction</strong><small>Based on this demo collection</small></article><article class="insight-card"><span>Average rating</span><strong>8.6 <small>/ 10</small></strong><small>Your personal score</small></article></div></section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
